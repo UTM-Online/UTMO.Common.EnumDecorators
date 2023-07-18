@@ -12,7 +12,6 @@ resources:
       type: git
       name: OneBuild/OneBuild.Pipelines
       refs: refs/heads/official/stable
-      endpoint: OneBuild
 
 extends:
   template: Pipelines/Build/Build.Jobs.yaml@Templates

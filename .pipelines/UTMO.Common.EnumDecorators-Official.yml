@@ -12,7 +12,7 @@ resources:
       type: git
       name: OneBuild/OneBuild.Pipelines
       refs: refs/heads/main
-      connection: UTMO
+      endpoint: UTMO
 
 extends:
   template: Pipelines/Build/Build.Jobs.yaml@Templates

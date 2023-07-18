@@ -11,7 +11,7 @@ resources:
     - repository: Templates
       type: git
       name: OneBuild/OneBuild.Pipelines
-      refs: ref/heads/official/stable
+      refs: refs/heads/official/stable
       endpoint: OneBuild
 
 extends:

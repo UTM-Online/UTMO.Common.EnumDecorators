@@ -7,7 +7,7 @@ resources:
     - repository: Templates
       type: git
       name: OneBuild/OneBuild.Pipelines
-      ref: ref/heads/official/stable
+      ref: refs/heads/official/stable
       endpoint: UTMO
   pipelines:
     - pipeline: latest

@@ -1,0 +1,36 @@
+﻿name: $(Year:YYYY).$(Month).$(DayOfMonth)$(Rev:.rr)
+
+trigger:
+  batch: true
+  branches:
+    include:
+      - main
+
+resources:
+  repositories:
+    - repository: Templates
+      type: git
+      name: OneBuild/OneBuild.Pipelines
+      refs: ref/heads/official/stable
+      endpoint: OneBuild
+
+extends:
+  template: Pipelines/Build/Build.Jobs.yaml@Templates
+  parameters:
+    BuildPool: Public
+    Jobs:
+      - job: 
+        steps:
+          - task: DotnetCoreCLI@2
+            displayName: 'Restore Packages'
+            inputs:
+              command: restore
+              projects: '**/*.csproj'
+              feedsToUse: 'config'
+              nugetConfigPath: 'nuGet.config'
+          - task: DotnetCoreCLI@2
+            displayName: 'Build Package'
+            inputs:
+              command: build
+              projects: '**/*.sln'
+              arguments: '--configuration Release --no-restore'

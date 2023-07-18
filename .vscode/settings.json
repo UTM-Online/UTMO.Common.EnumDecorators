@@ -1,0 +1,5 @@
+{
+    "yaml.schemas": {
+        "https://raw.githubusercontent.com/microsoft/azure-pipelines-vscode/master/service-schema.json": "file:///s%3A/Repos/UTMO-Public/Common%20Dev%20Tools/UTMO.Common.EnumDecorators/.pipelines/UTMO.Common.EnumDecorators-Official.yml"
+    }
+}

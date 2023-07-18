@@ -1,7 +1,7 @@
 ﻿using System;
 using Xunit;
 
-namespace UTMO.Common.EnumDecorators.Test.NetFramework.Common
+namespace UTMO.Common.EnumDecorators.Test.NetFramework
 {
     using EnumDecorators.Tests.Common;
 

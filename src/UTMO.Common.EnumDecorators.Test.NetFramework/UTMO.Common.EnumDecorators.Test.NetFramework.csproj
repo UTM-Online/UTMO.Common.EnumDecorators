@@ -8,8 +8,8 @@
         <ProjectTypeGuids>{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
         <OutputType>Library</OutputType>
         <AppDesignerFolder>Properties</AppDesignerFolder>
-        <RootNamespace>UTMO.Common.EnumDecorators.Test.NetFramework.Common</RootNamespace>
-        <AssemblyName>UTMO.Common.EnumDecorators.Test.NetFramework.Common</AssemblyName>
+        <RootNamespace>UTMO.Common.EnumDecorators.Test.NetFramework</RootNamespace>
+        <AssemblyName>UTMO.Common.EnumDecorators.Test.NetFramework</AssemblyName>
         <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
         <FileAlignment>512</FileAlignment>
     </PropertyGroup>

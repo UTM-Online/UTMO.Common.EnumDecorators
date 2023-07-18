@@ -4,11 +4,11 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("UTMO.Common.EnumDecorators.Test.NetFramework.Common")]
+[assembly: AssemblyTitle("UTMO.Common.EnumDecorators.Test.NetFramework")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("UTMO.Common.EnumDecorators.Test.NetFramework.Common")]
+[assembly: AssemblyProduct("UTMO.Common.EnumDecorators.Test.NetFramework")]
 [assembly: AssemblyCopyright("Copyright ©  2023")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

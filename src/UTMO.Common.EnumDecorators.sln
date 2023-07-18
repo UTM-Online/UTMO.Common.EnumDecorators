@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTMO.Common.EnumDecorators", "UTMO.Common.EnumDecorators\UTMO.Common.EnumDecorators.csproj", "{F1A1DCCE-1D89-49E8-B469-922CA53F1F61}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTMO.Common.EnumDecorators.Test.NetFramework.Common", "UTMO.Common.EnumDecorators.Test.NetFramework.Common\UTMO.Common.EnumDecorators.Test.NetFramework.Common.csproj", "{080350B4-123E-4563-9259-13926DB519F7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{D041D47C-5649-4BE4-B284-62B48F0D8F7F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTMO.Common.EnumDecorators.Tests.Common", "UTMO.Common.EnumDecorators.Tests.Common\UTMO.Common.EnumDecorators.Tests.Common.csproj", "{83F3410A-2E83-470C-B839-5BF4FD6F33EC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F1A1DCCE-1D89-49E8-B469-922CA53F1F61}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1A1DCCE-1D89-49E8-B469-922CA53F1F61}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1A1DCCE-1D89-49E8-B469-922CA53F1F61}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1A1DCCE-1D89-49E8-B469-922CA53F1F61}.Release|Any CPU.Build.0 = Release|Any CPU
+		{080350B4-123E-4563-9259-13926DB519F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{080350B4-123E-4563-9259-13926DB519F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{080350B4-123E-4563-9259-13926DB519F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{080350B4-123E-4563-9259-13926DB519F7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{83F3410A-2E83-470C-B839-5BF4FD6F33EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{83F3410A-2E83-470C-B839-5BF4FD6F33EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{83F3410A-2E83-470C-B839-5BF4FD6F33EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{83F3410A-2E83-470C-B839-5BF4FD6F33EC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{080350B4-123E-4563-9259-13926DB519F7} = {D041D47C-5649-4BE4-B284-62B48F0D8F7F}
+		{83F3410A-2E83-470C-B839-5BF4FD6F33EC} = {D041D47C-5649-4BE4-B284-62B48F0D8F7F}
+	EndGlobalSection
+EndGlobal

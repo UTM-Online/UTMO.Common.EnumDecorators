@@ -10,7 +10,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTMO.Common.EnumDecorators.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTMO.Common.EnumDecorators.Test.NetCore", "UTMO.Common.EnumDecorators.Test.NetCore\UTMO.Common.EnumDecorators.Test.NetCore.csproj", "{4953B66A-303E-474F-A27E-F4577F119855}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".Build", ".Build", "{B613443F-21B8-484D-B75A-6ABA55DD371D}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".Env", ".Env", "{B613443F-21B8-484D-B75A-6ABA55DD371D}"
 	ProjectSection(SolutionItems) = preProject
 		nuget.config = nuget.config
 	EndProjectSection

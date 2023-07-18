@@ -2,5 +2,21 @@
 
     <PropertyGroup>
         <TargetFramework>netstandard2.0</TargetFramework>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <Title>UTMO.Common.EnumDecorators</Title>
+        <Authors>Josh Irwin</Authors>
+        <Description>Decorate enums with attributes that can be used to provide alternate text values for an enum.</Description>
+        <Copyright>2023</Copyright>
+        <PackageProjectUrl>https://dev.azure.com/utmo-public/Common%20Dev%20Tools</PackageProjectUrl>
+        <RepositoryUrl>https://dev.azure.com/utmo-public/Common%20Dev%20Tools/_git/UTMO.Common.EnumDecorators</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+    </PropertyGroup>
+    
+    <PropertyGroup>
+        <BuildVer Condition="'$(BuildVer)' == ''">0.0.1</BuildVer>
+        <AssemblyVersion>$(BuildVer)</AssemblyVersion>
+        <FileVersion>$(BuildVer)</FileVersion>
+        <Version Condition="'$(IsPreRelease)' == 'True' OR '$(IsPreRelease)' == 'true'">$(BuildVer)-alpha</Version>
+        <Version Condition="'$(IsPreRelease)' == 'False' OR '$(IsPreRelease)' == 'false' OR '$(IsPreRelease)' == ''">$(BuildVer)</Version>
     </PropertyGroup>
 </Project>

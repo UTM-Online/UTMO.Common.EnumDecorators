@@ -19,6 +19,8 @@ variables:
   value: Release
 - name: RepoRoot
   value: '$(Build.SourcesDirectory)'
+- name: IsPrerelease
+  value: $[notContains(variables['Build.SourceBranch'], 'refs/heads/main')]
 
 extends:
   template: Pipelines/Build/Build.Jobs.yaml@Templates
@@ -39,7 +41,7 @@ extends:
             inputs:
               command: build
               projects: '**/*.sln'
-              arguments: '--configuration $(BuildConfiguration) --no-restore'
+              arguments: '--configuration $(BuildConfiguration) --no-restore /p:BuildVer=$(Build.BuildNumber) /p:IsPreRelease=$(IsPrerelease)'
           - task: CopyFiles@2
             inputs:
               SourceFolder: '$(RepoRoot)\src\UTMO.Common.EnumDecorators\bin\$(BuildConfiguration)'

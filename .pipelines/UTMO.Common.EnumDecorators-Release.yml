@@ -1,0 +1,39 @@
+﻿name: $(Year:YYYY).$(Month).$(DayOfMonth)$(Rev:.rr)
+
+trigger: none
+
+resources:
+  repositories:
+    - repository: Templates
+      type: git
+      name: OneBuild/OneBuild.Pipelines
+      ref: ref/heads/official/stable
+      endpoint: UTMO
+  pipelines:
+    - pipeline: latest
+      source: 'UTMO.Common.EnumDecorators-Official'
+      trigger:
+        branches:
+          - main
+
+extends:
+  template: Pipelines/Release/Deploy.Jobs.yaml@Templates
+  parameters:
+    ReleasePool: UTMO
+    DeploymentJobs:
+      - deployment: EnumeDecorators
+        displayName: Publish UTMO.Common.EnumDecorators to UTMO Packages
+        environment: U-Prod
+        workspace:
+          clean: all
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: NuGetCommand@2
+                  displayName: 'NuGet push'
+                  inputs:
+                    command: push
+                    packagesToPush: '$(Build.ArtifactStagingDirectory)/**/*.nupkg'
+                    nuGetFeedType: external
+                    publishFeedCredentials: 'UTMO Packages'

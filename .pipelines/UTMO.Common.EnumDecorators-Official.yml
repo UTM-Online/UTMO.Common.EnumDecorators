@@ -10,16 +10,22 @@ resources:
   repositories:
     - repository: Templates
       type: git
-      name: OneBuild/OneBuild.Pipelines
-      refs: refs/heads/main
+      name: OneBuild\OneBuild.Pipelines
+      ref: refs/heads/official/stable
       endpoint: UTMO
+
+variables:
+- name: BuildConfiguration
+  value: Release
+- name: RepoRoot
+  value: '$(Build.SourcesDirectory)'
 
 extends:
   template: Pipelines/Build/Build.Jobs.yaml@Templates
   parameters:
     BuildPool: Public
     Jobs:
-      - job: 
+      - job:
         steps:
           - task: DotnetCoreCLI@2
             displayName: 'Restore Packages'
@@ -27,10 +33,59 @@ extends:
               command: restore
               projects: '**/*.csproj'
               feedsToUse: 'config'
-              nugetConfigPath: 'nuGet.config'
+              nugetConfigPath: '$(RepoRoot)\src\nuGet.config'
           - task: DotnetCoreCLI@2
             displayName: 'Build Package'
             inputs:
               command: build
               projects: '**/*.sln'
-              arguments: '--configuration Release --no-restore'
+              arguments: '--configuration $(BuildConfiguration) --no-restore'
+          - task: CopyFiles@2
+            inputs:
+              SourceFolder: '$(RepoRoot)\src\UTMO.Common.EnumDecorators\bin\$(BuildConfiguration)'
+              Contents: '**'
+              TargetFolder: '$(Build.ArtifactStagingDirectory)'
+          - task: DotnetCoreCLI@2
+            displayName: '[DotNet] Run Tests'
+            inputs:
+              command: test
+              arguments: '--configuration $(BuildConfiguration) --no-build --no-restore'
+              publishTestResults: true
+              testRunTitle: 'UTMO.Common.EnumDecorators'
+              workingDirectory: '$(RepoRoot)\src'
+          - task: VSTest@2
+            enabled: false
+            displayName: '[VSTest] Run .Net Framework Tests'
+            inputs:
+              testSelector: 'testAssemblies'
+              testAssemblyVer2: |
+                **\bin\$(BuildConfiguration)\**\*test*.dll
+                !**\obj\**
+                !**\ref\**
+                !**\xunit.runner.visualstudio.testadapter.dll
+                !**\xunit.runner.visualstudio.*.testadapter.dll
+                !**\UTMO.Common.EnumDecorators.Tests.Common.dll
+              searchFolder: '$(RepoRoot)\src\UTMO.Common.EnumDecorators.Test.NetFramework'
+              runInParallel: false
+              codeCoverageEnabled: true
+              runTestsInIsolation: true
+              runSettingsFile: '$(RepoRoot)\src\UTMO.Common.EnumDecorators.Test.NetFramework\UTMO.Common.EnumDecorators.Test.NetFramework.runsettings'
+              vstestLocationMethod: 'version'
+              vstestVersion: '16.0'
+          - task: VSTest@2
+            enabled: false
+            displayName: '[VSTest] Run .Net Core Tests'
+            inputs:
+              testSelector: 'testAssemblies'
+              testAssemblyVer2: |
+                **\bin\$(BuildConfiguration)\**\*test*.dll
+                !**\obj\**
+                !**\ref\**
+                !**\xunit.runner.visualstudio.testadapter.dll
+                !**\xunit.runner.visualstudio.*.testadapter.dll
+                !**\UTMO.Common.EnumDecorators.Tests.Common.dll
+              searchFolder: '$(RepoRoot)\src\UTMO.Common.EnumDecorators.Test.NetCore'
+              runInParallel: true
+              codeCoverageEnabled: true
+              runTestsInIsolation: true
+              runSettingsFile: '$(RepoRoot)\src\UTMO.Common.EnumDecorators.Test.NetCore\UTMO.Common.EnumDecorators.Test.NetCore.runsettings'

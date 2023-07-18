@@ -10,25 +10,25 @@ namespace UTMO.Common.EnumDecorators.Test.NetFramework
         [Fact]
         public void FirstValueTest()
         {
-            Assert.True(string.Equals(TestTruthTable.TestEnumTruthTable[TestEnum.First], TestEnum.First.UseName()));
+            Assert.Equal(TestTruthTable.TestEnumTruthTable[TestEnum.First], TestEnum.First.UseName());
         }
         
         [Fact]
         public void SecondValueTest()
         {
-            Assert.True(string.Equals(TestTruthTable.TestEnumTruthTable[TestEnum.Second], TestEnum.Second.UseName()));
+            Assert.Equal(TestTruthTable.TestEnumTruthTable[TestEnum.Second], TestEnum.Second.UseName());
         }
         
         [Fact]
         public void ThirdValueTest()
         {
-            Assert.True(string.Equals(TestTruthTable.TestEnumTruthTable[TestEnum.Third], TestEnum.Third.UseName()));
+            Assert.Equal(TestTruthTable.TestEnumTruthTable[TestEnum.Third], TestEnum.Third.UseName());
         }
         
         [Fact]
         public void FourthValueTest()
         {
-            Assert.True(string.Equals(TestTruthTable.TestEnumTruthTable[TestEnum.Fourth], TestEnum.Fourth.UseName()));
+            Assert.Equal(TestTruthTable.TestEnumTruthTable[TestEnum.Fourth], TestEnum.Fourth.UseName());
         }
     }
 }

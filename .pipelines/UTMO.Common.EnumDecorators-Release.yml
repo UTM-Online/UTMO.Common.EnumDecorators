@@ -19,7 +19,7 @@ resources:
 extends:
   template: Pipelines/Release/Deploy.Jobs.yaml@Templates
   parameters:
-    ReleasePool: UTMO
+    ReleasePool: Public
     DeploymentJobs:
       - deployment: EnumeDecorators
         displayName: Publish UTMO.Common.EnumDecorators to UTMO Packages

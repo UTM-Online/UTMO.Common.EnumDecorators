@@ -34,6 +34,6 @@ extends:
                   displayName: 'NuGet push'
                   inputs:
                     command: push
-                    packagesToPush: '$(Build.ArtifactStagingDirectory)/**/*.nupkg'
+                    packagesToPush: '$(Pipeline.Workspace)/**/*.nupkg'
                     nuGetFeedType: external
                     publishFeedCredentials: 'UTMO Packages'

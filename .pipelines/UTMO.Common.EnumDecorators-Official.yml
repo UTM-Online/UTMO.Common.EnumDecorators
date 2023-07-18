@@ -5,6 +5,9 @@ trigger:
   branches:
     include:
       - main
+  paths:
+    include:
+      - src/UTMO.Common.EnumDecorators/*
 
 resources:
   repositories:

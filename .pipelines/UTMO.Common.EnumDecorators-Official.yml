@@ -53,39 +53,3 @@ extends:
               publishTestResults: true
               testRunTitle: 'UTMO.Common.EnumDecorators'
               workingDirectory: '$(RepoRoot)\src'
-          - task: VSTest@2
-            enabled: false
-            displayName: '[VSTest] Run .Net Framework Tests'
-            inputs:
-              testSelector: 'testAssemblies'
-              testAssemblyVer2: |
-                **\bin\$(BuildConfiguration)\**\*test*.dll
-                !**\obj\**
-                !**\ref\**
-                !**\xunit.runner.visualstudio.testadapter.dll
-                !**\xunit.runner.visualstudio.*.testadapter.dll
-                !**\UTMO.Common.EnumDecorators.Tests.Common.dll
-              searchFolder: '$(RepoRoot)\src\UTMO.Common.EnumDecorators.Test.NetFramework'
-              runInParallel: false
-              codeCoverageEnabled: true
-              runTestsInIsolation: true
-              runSettingsFile: '$(RepoRoot)\src\UTMO.Common.EnumDecorators.Test.NetFramework\UTMO.Common.EnumDecorators.Test.NetFramework.runsettings'
-              vstestLocationMethod: 'version'
-              vstestVersion: '16.0'
-          - task: VSTest@2
-            enabled: false
-            displayName: '[VSTest] Run .Net Core Tests'
-            inputs:
-              testSelector: 'testAssemblies'
-              testAssemblyVer2: |
-                **\bin\$(BuildConfiguration)\**\*test*.dll
-                !**\obj\**
-                !**\ref\**
-                !**\xunit.runner.visualstudio.testadapter.dll
-                !**\xunit.runner.visualstudio.*.testadapter.dll
-                !**\UTMO.Common.EnumDecorators.Tests.Common.dll
-              searchFolder: '$(RepoRoot)\src\UTMO.Common.EnumDecorators.Test.NetCore'
-              runInParallel: true
-              codeCoverageEnabled: true
-              runTestsInIsolation: true
-              runSettingsFile: '$(RepoRoot)\src\UTMO.Common.EnumDecorators.Test.NetCore\UTMO.Common.EnumDecorators.Test.NetCore.runsettings'

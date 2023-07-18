@@ -20,7 +20,7 @@ variables:
 - name: RepoRoot
   value: '$(Build.SourcesDirectory)'
 - name: IsPrerelease
-  value: $[notContains(variables['Build.SourceBranch'], 'refs/heads/main')]
+  value: $[not(contains(variables['Build.SourceBranch'], 'refs/heads/main'))]
 
 extends:
   template: Pipelines/Build/Build.Jobs.yaml@Templates

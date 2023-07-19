@@ -1,7 +1,6 @@
 ﻿namespace UTMO.Common.EnumDecorators
 {
-    using System;
-
+    // ReSharper disable once ClassNeverInstantiated.Global
     public class IgnoreEnumAttribute : EnumDisplayNameAttribute
     {
         public IgnoreEnumAttribute() : base(string.Empty)

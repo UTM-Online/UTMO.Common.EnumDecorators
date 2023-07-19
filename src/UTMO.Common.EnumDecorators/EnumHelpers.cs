@@ -4,13 +4,14 @@
 
     public static class EnumHelpers
     {
+        // ReSharper disable once MemberCanBePrivate.Global
         public static string GetName<T>(this Enum value)
             where T : Attribute, IEnumDisplayName
         {
             var type = value.GetType();
             var fi = type.GetField(value.ToString());
             if (!(fi.GetCustomAttributes(typeof(T), false) is T[] attrs) ||
-                attrs?.Length <= 0)
+                attrs.Length <= 0)
             {
                 return value.ToString();
             }

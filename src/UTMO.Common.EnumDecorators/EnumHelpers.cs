@@ -14,7 +14,13 @@
             {
                 return value.ToString();
             }
-
+            
+            // check if the enum has the IgnoreEnumAttribute applied and return empty string if it does
+            if (attrs[0] is IgnoreEnumAttribute)
+            {
+                return string.Empty;
+            }
+            
             return attrs[0].Name ?? value.ToString();
         }
         

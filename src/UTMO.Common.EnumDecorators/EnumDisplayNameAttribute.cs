@@ -2,7 +2,7 @@
 {
     using System;
 
-    public sealed class EnumDisplayNameAttribute : Attribute, IEnumDisplayName
+    public class EnumDisplayNameAttribute : Attribute, IEnumDisplayName
     {
         public EnumDisplayNameAttribute(string displayName)
         {

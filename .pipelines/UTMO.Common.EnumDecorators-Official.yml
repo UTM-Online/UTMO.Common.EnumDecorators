@@ -49,7 +49,7 @@ extends:
           - task: CopyFiles@2
             inputs:
               SourceFolder: '$(RepoRoot)\src'
-              Contents: **/bin/$(BuildConfiguration)/**/*.$(Build.BuildNumber).{nupkg,snupkg}
+              Contents: '**/bin/$(BuildConfiguration)/**/*.$(Build.BuildNumber).{nupkg,snupkg}'
               TargetFolder: '$(Build.ArtifactStagingDirectory)'
           - task: DotnetCoreCLI@2
             displayName: '[DotNet] Run Tests'

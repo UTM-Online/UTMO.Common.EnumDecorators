@@ -31,7 +31,7 @@
         }
         
         // create a method that takes a string and finds the enum that has the EnumDisplayNameAttribute with the same value
-        public static T GetEnumFromDisplayName<T>(string displayName)
+        public static T GetEnumFromDisplayName<T>(this string displayName)
             where T : Enum
         {
             var type = typeof(T);

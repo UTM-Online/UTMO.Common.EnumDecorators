@@ -22,25 +22,25 @@ namespace UTMO.Common.EnumDecorators.Test.NetFramework
         [Fact]
         public void FirstValueTest()
         {
-            Assert.Equal(TestEnum.First, TestTruthTable.InverseTestEnumTruthTable[TestEnum.First.UseName()]);
+            Assert.Equal(TestEnum.First, TestTruthTable.TestEnumTruthTable[TestEnum.First].GetEnumFromDisplayName<TestEnum>());
         }
         
         [Fact]
         public void SecondValueTest()
         {
-            Assert.Equal(TestEnum.Second, TestTruthTable.InverseTestEnumTruthTable[TestEnum.Second.UseName()]);
+            Assert.Equal(TestEnum.Second, TestTruthTable.TestEnumTruthTable[TestEnum.Second].GetEnumFromDisplayName<TestEnum>());
         }
         
         [Fact]
         public void ThirdValueTest()
         {
-            Assert.Equal(TestEnum.Third, TestTruthTable.InverseTestEnumTruthTable[TestEnum.Third.UseName()]);
+            Assert.Equal(TestEnum.Third, TestTruthTable.TestEnumTruthTable[TestEnum.Third].GetEnumFromDisplayName<TestEnum>());
         }
         
         [Fact]
         public void FourthValueTest()
         {
-            Assert.Equal(TestEnum.Fourth, TestTruthTable.InverseTestEnumTruthTable[TestEnum.Fourth.UseName()]);
+            Assert.Equal(TestEnum.Fourth, TestTruthTable.TestEnumTruthTable[TestEnum.Fourth].GetEnumFromDisplayName<TestEnum>());
         }
     }
 }

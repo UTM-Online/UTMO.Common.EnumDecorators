@@ -25,4 +25,8 @@
       <ProjectReference Include="..\UTMO.Common.EnumDecorators.Tests.Common\UTMO.Common.EnumDecorators.Tests.Common.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <None Remove="UTMO.Common.EnumDecorators.Test.NetCore.runsettings" />
+    </ItemGroup>
+
 </Project>

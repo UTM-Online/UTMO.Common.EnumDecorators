@@ -7,7 +7,7 @@ resources:
     - repository: Templates
       type: git
       name: OneBuild/OneBuild.Pipelines
-      ref: refs/heads/official/stable
+      ref: refs/heads/main
       endpoint: UTMO
   pipelines:
     - pipeline: latest
@@ -30,7 +30,11 @@ extends:
           runOnce:
             deploy:
               steps:
+                - template: Tasks/Utilities/PublishNugetPackage.Steps.yml@Templates
+                  parameters:
+                    DestinationFeed: 'UTMO Packages'
                 - task: NuGetCommand@2
+                  enabled: false
                   displayName: 'NuGet push'
                   inputs:
                     command: push

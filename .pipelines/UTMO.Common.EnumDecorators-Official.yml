@@ -15,7 +15,7 @@ resources:
     - repository: Templates
       type: git
       name: OneBuild\OneBuild.Pipelines
-      ref: refs/heads/official/stable
+      ref: refs/heads/main
       endpoint: UTMO
 
 variables:
@@ -59,3 +59,4 @@ extends:
               publishTestResults: true
               testRunTitle: 'UTMO.Common.EnumDecorators'
               workingDirectory: '$(RepoRoot)\src'
+          

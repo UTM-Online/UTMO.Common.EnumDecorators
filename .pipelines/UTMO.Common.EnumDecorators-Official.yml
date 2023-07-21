@@ -8,6 +8,7 @@ trigger:
   paths:
     include:
       - src/UTMO.Common.EnumDecorators/*
+      - src/UTMO.Common.EnumDecorators.EFCore.ValueConverters/*
 
 resources:
   repositories:
@@ -40,15 +41,15 @@ extends:
               feedsToUse: 'config'
               nugetConfigPath: '$(RepoRoot)\src\nuGet.config'
           - task: DotnetCoreCLI@2
-            displayName: 'Build Package'
+            displayName: 'Build Packages'
             inputs:
               command: build
               projects: '**/*.sln'
               arguments: '--configuration $(BuildConfiguration) --no-restore /p:BuildVer=$(Build.BuildNumber) /p:IsPreRelease=$(IsPrerelease)'
           - task: CopyFiles@2
             inputs:
-              SourceFolder: '$(RepoRoot)\src\UTMO.Common.EnumDecorators\bin\$(BuildConfiguration)'
-              Contents: '**'
+              SourceFolder: '$(RepoRoot)\src'
+              Contents: **/bin/$(BuildConfiguration)/**/*.$(Build.BuildNumber).{nupkg,snupkg}
               TargetFolder: '$(Build.ArtifactStagingDirectory)'
           - task: DotnetCoreCLI@2
             displayName: '[DotNet] Run Tests'

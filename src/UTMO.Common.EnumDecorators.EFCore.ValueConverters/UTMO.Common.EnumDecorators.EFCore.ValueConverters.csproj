@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <Title>UTMO.Common.EnumDecorators.EFCore.ValueConverters</Title>
+        <Description>Contains A Value Converter for Entity Framework Core that uses the value of the display name attribute as the value instead of the string form of the enum.</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\UTMO.Common.EnumDecorators\UTMO.Common.EnumDecorators.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.9" />
+    </ItemGroup>
+
+</Project>

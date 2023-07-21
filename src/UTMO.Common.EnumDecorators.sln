@@ -13,7 +13,10 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".Env", ".Env", "{B613443F-21B8-484D-B75A-6ABA55DD371D}"
 	ProjectSection(SolutionItems) = preProject
 		nuget.config = nuget.config
+		directory.build.props = directory.build.props
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTMO.Common.EnumDecorators.EFCore.ValueConverters", "UTMO.Common.EnumDecorators.EFCore.ValueConverters\UTMO.Common.EnumDecorators.EFCore.ValueConverters.csproj", "{2435D780-F9E6-42D8-9AA9-A513A83D037A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -37,6 +40,10 @@ Global
 		{4953B66A-303E-474F-A27E-F4577F119855}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4953B66A-303E-474F-A27E-F4577F119855}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4953B66A-303E-474F-A27E-F4577F119855}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2435D780-F9E6-42D8-9AA9-A513A83D037A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2435D780-F9E6-42D8-9AA9-A513A83D037A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2435D780-F9E6-42D8-9AA9-A513A83D037A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2435D780-F9E6-42D8-9AA9-A513A83D037A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{080350B4-123E-4563-9259-13926DB519F7} = {D041D47C-5649-4BE4-B284-62B48F0D8F7F}

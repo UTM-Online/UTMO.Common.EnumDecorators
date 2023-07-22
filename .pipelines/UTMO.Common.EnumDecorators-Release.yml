@@ -31,12 +31,11 @@ extends:
           runOnce:
             deploy:
               steps:
-                - template: ../../Tasks/Utilities/PublishNugetPackage.Steps.yml@Templates
-                  parameters:
-                    DestinationFeed: 'UTMO Packages'
-                    ArtifactRoot: '$(Pipeline.Workspace)/latest'
+                # - template: ../../Tasks/Utilities/PublishNugetPackage.Steps.yml@Templates
+                #   parameters:
+                #     DestinationFeed: 'UTMO Packages'
+                #     ArtifactRoot: '$(Pipeline.Workspace)/latest'
                 - task: NuGetCommand@2
-                  enabled: false
                   displayName: 'NuGet push'
                   inputs:
                     command: push

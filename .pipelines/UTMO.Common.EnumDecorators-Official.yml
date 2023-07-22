@@ -19,44 +19,11 @@ resources:
       endpoint: UTMO
 
 variables:
-- name: BuildConfiguration
-  value: Release
 - name: RepoRoot
   value: '$(Build.SourcesDirectory)'
-- name: IsPrerelease
-  value: $[not(contains(variables['Build.SourceBranch'], 'refs/heads/main'))]
 
 extends:
-  template: Pipelines/Build/Build.Jobs.yaml@Templates
+  template: Pipelines/Core/Nuget/Build.Nuget.Pipeline.yml@Templates
   parameters:
     BuildPool: Public
-    Jobs:
-      - job:
-        steps:
-          - task: DotnetCoreCLI@2
-            displayName: 'Restore Packages'
-            inputs:
-              command: restore
-              projects: '**/*.csproj'
-              feedsToUse: 'config'
-              nugetConfigPath: '$(RepoRoot)\src\nuGet.config'
-          - task: DotnetCoreCLI@2
-            displayName: 'Build Packages'
-            inputs:
-              command: build
-              projects: '**/*.sln'
-              arguments: '--configuration $(BuildConfiguration) --no-restore /p:BuildVer=$(Build.BuildNumber) /p:IsPreRelease=$(IsPrerelease)'
-          - task: CopyFiles@2
-            inputs:
-              SourceFolder: '$(RepoRoot)\src'
-              Contents: '**/bin/$(BuildConfiguration)/**/*.$(Build.BuildNumber).nupkg'
-              TargetFolder: '$(Build.ArtifactStagingDirectory)'
-          - task: DotnetCoreCLI@2
-            displayName: '[DotNet] Run Tests'
-            inputs:
-              command: test
-              arguments: '--configuration $(BuildConfiguration) --no-build --no-restore'
-              publishTestResults: true
-              testRunTitle: 'UTMO.Common.EnumDecorators'
-              workingDirectory: '$(RepoRoot)\src'
           

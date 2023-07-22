@@ -17,28 +17,10 @@ resources:
           - main
 
 extends:
-  template: Pipelines/Release/Deploy.Jobs.yaml@Templates
+  template: Pipelines/Core/Nuget/Deploy.Nuget.Pipeline.yml@Templates
   parameters:
-    SkipArtifactDownload: true
     ReleasePool: Public
-    DeploymentJobs:
-      - deployment: EnumeDecorators
-        displayName: Publish UTMO.Common.EnumDecorators to UTMO Packages
-        environment: U-Prod
-        workspace:
-          clean: all
-        strategy:
-          runOnce:
-            deploy:
-              steps:
-                - template: ../../Tasks/Utilities/PublishNugetPackage.Steps.yml@Templates
-                  parameters:
-                    DestinationFeed: 'UTMO Packages'
-                - task: NuGetCommand@2
-                  enabled: false
-                  displayName: 'NuGet push'
-                  inputs:
-                    command: push
-                    packagesToPush: '$(Pipeline.Workspace)/**/*.nupkg'
-                    nuGetFeedType: external
-                    publishFeedCredentials: 'UTMO Packages'
+    DeploymentName: EnumDecorators
+    DisplayName: 'Publish Enum Decorators Packages'
+    Environment: U-Prod
+    TargetFeed: 'UTMO Packages'

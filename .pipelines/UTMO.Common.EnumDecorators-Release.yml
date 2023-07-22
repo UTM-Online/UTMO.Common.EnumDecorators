@@ -34,7 +34,7 @@ extends:
                 - template: ../../Tasks/Utilities/PublishNugetPackage.Steps.yml@Templates
                   parameters:
                     DestinationFeed: 'UTMO Packages'
-                    ArtifactRoot: '$(Pipeline.Workspace)/latest'
+                    ArtifactRoot: '$(Pipeline.Workspace)/latest/drop'
                 - task: NuGetCommand@2
                   enabled: false
                   displayName: 'NuGet push'

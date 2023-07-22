@@ -17,13 +17,13 @@ resources:
       name: OneBuild\OneBuild.Pipelines
       ref: refs/heads/main
       endpoint: UTMO
-
-variables:
-- name: RepoRoot
-  value: '$(Build.SourcesDirectory)'
+      
+variables: 
+  - name: RepoRoot
+    value: '$(Build.SourcesDirectory)'
 
 extends:
   template: Pipelines/Core/Nuget/Build.Nuget.Pipeline.yml@Templates
   parameters:
     BuildPool: Public
-          
+    ProjectsToBuild: '$(RepoRoot)\src\UTMO.Common.EnumDecorators.sln'

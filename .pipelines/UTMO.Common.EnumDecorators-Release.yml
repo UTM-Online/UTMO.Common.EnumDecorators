@@ -19,6 +19,7 @@ resources:
 extends:
   template: Pipelines/Release/Deploy.Jobs.yaml@Templates
   parameters:
+    SkipArtifactDownload: true
     ReleasePool: Public
     DeploymentJobs:
       - deployment: EnumeDecorators
@@ -34,7 +35,6 @@ extends:
                   parameters:
                     DestinationFeed: 'UTMO Packages'
                     ArtifactRoot: '$(Pipeline.Workspace)/latest'
-                    SkipArtifactDownload: true
                 - task: NuGetCommand@2
                   enabled: false
                   displayName: 'NuGet push'

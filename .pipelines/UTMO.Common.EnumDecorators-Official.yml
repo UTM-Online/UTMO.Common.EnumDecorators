@@ -1,4 +1,4 @@
-﻿name: $(Year:YYYY).$(Month).$(DayOfMonth)$(Rev:.rr)
+﻿name: $(Year:YYYY).$(Month).$(DayOfMonth)$(Rev:.r)
 
 trigger:
   batch: true

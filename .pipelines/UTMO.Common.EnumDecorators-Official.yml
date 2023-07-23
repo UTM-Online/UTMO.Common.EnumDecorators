@@ -17,10 +17,6 @@ resources:
       name: OneBuild\OneBuild.Pipelines
       ref: refs/heads/main
       endpoint: UTMO
-      
-variables: 
-  - name: RepoRoot
-    value: '$(Build.SourcesDirectory)'
 
 extends:
   template: Pipelines/Core/Nuget/Build.Nuget.Pipeline.yml@Templates

@@ -26,6 +26,5 @@ extends:
   template: Pipelines/Core/Nuget/Build.Nuget.Pipeline.yml@Templates
   parameters:
     BuildPool: Public
-    ProjectsToBuild: '$(RepoRoot)\**\*.csproj'
     RunTests: true
     

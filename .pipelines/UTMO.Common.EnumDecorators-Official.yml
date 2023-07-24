@@ -21,4 +21,5 @@ extends:
   template: Pipelines/Core/Nuget/Build.Nuget.Pipeline.yml@Templates
   parameters:
     BuildPool: Public
+    RunTests: true
           

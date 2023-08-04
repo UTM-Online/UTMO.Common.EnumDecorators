@@ -14,12 +14,12 @@ resources:
   repositories:
     - repository: Templates
       type: git
-      name: OneBuild\OneBuild.Pipelines
+      name: OneBuild\OneBuild.Pipelines.v2
       ref: refs/heads/main
       endpoint: UTMO
 
 extends:
-  template: Pipelines/Core/Nuget/Build.Nuget.Pipeline.yml@Templates
+  template: v2/Pipelines/UserTemplates/Build/Build.NugetPkg.Template.yml@Templates
   parameters:
     BuildPool: Public
     RunTests: true

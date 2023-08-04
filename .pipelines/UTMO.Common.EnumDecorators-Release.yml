@@ -6,7 +6,7 @@ resources:
   repositories:
     - repository: Templates
       type: git
-      name: OneBuild/OneBuild.Pipelines
+      name: OneBuild/OneBuild.Pipelines.v2
       ref: refs/heads/main
       endpoint: UTMO
   pipelines:
@@ -17,10 +17,10 @@ resources:
           - main
 
 extends:
-  template: Pipelines/Core/Nuget/Deploy.Nuget.Pipeline.yml@Templates
+  template: v2/Pipelines/UserTemplates/Release/Deploy.NugetPkg.Template.yml@Templates
   parameters:
     ReleasePool: Public
     DeploymentName: EnumDecorators
     DisplayName: 'Publish Enum Decorators Packages'
-    Environment: U-Prod
     TargetFeed: 'UTMO Packages'
+    SourcePipeline: 'UTMO.Common.EnumDecorators-Official'
